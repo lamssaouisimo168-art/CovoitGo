@@ -52,11 +52,12 @@ if (isset($_POST["submit"])){
 
     <nav class="px-6 md:px-16 py-6 flex justify-between items-center bg-white border-b border-gray-100">
 
-        <a href="index.php" class="text-2xl font-extrabold text-green-700">
-            Covoit<span class="text-gray-900">Go.</span>
-        </a>
+                <a href="config.php" class="text-2xl font-extrabold text-green-700">
+                     Covoit<span class="text-gray-900">Go.</span>
+                </a>
 
-        <a href="index.php" class="text-sm font-semibold text-gray-600 hover:text-green-700">
+
+        <a href="config.php" class="text-sm font-semibold text-gray-600 hover:text-green-700">
             Retour à l'accueil
         </a>
 
