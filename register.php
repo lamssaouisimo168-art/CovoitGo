@@ -3,174 +3,207 @@
 
 require_once "config.php";
 
-$mesage = "";
+$message = "";
 
-if (isset($_POST["submit"])){
-    $name = trim($_POST["name"]);
-    $email = trim($_POST["email"]);
-    $phone = trim($_POST["phone"]);
-    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $query = "INSERT INTO users (full_name, email, phone, password, created_at)
-        VALUES(?, ?, ?, ?, NOW())";
+    $name = trim($_POST["name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $phone = trim($_POST["phone"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-    $stmt = mysqli_prepare($connexion , $query);
-    mysqli_stmt_bind_param($stmt , "ssss" , $name , $email ,$phone , $password);
+    if ($name == "" || $email == "" || $phone == "" || $password == "") {
 
-    if(mysqli_stmt_execute($stmt)){
-        $message ="Compte créé avec succès";
-    }else{
-        $mesage = "Erreur lors de l'inscription";
+        $message = "Veuillez remplir tous les champs.";
+
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+        $message = "Adresse email invalide.";
+
+    } else {
+
+        $check = mysqli_prepare($connexion, "SELECT id FROM users WHERE email = ?");
+        mysqli_stmt_bind_param($check, "s", $email);
+        mysqli_stmt_execute($check);
+
+        $result = mysqli_stmt_get_result($check);
+
+        if (mysqli_num_rows($result) > 0) {
+
+            $message = "Cette adresse email existe déjà.";
+
+        } else {
+
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+            $query = "INSERT INTO users (full_name, email, phone, password, created_at)
+                      VALUES (?, ?, ?, ?, NOW())";
+
+            $stmt = mysqli_prepare($connexion, $query);
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssss",
+                $name,
+                $email,
+                $phone,
+                $hashedPassword
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+
+                $message = "Compte créé avec succès.";
+
+            } else {
+
+                $message = "Erreur lors de la création du compte.";
+
+            }
+
+            mysqli_stmt_close($stmt);
+
+        }
+
+        mysqli_stmt_close($check);
+
     }
-
-    mysqli_stmt_close($stmt);
 
 }
 
 ?>
 
-
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription | CovoitGo</title>
+
+    <title>Inscription - CovoitGo</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#F47735',
+                            dark: '#D95C20',
+                            light: '#FFF1E8'
+                        }
+                    }
+                }
+            }
         }
-    </style>
+    </script>
 </head>
 
-<body class="bg-gray-50 min-h-screen">
+<body class="bg-[#FAF9F6] min-h-screen flex items-center justify-center p-5">
 
-    <nav class="px-6 md:px-16 py-6 flex justify-between items-center bg-white border-b border-gray-100">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
 
-                <a href="config.php" class="text-2xl font-extrabold text-green-700">
-                     Covoit<span class="text-gray-900">Go.</span>
-                </a>
+        <a href="index.php" class="text-2xl font-extrabold">
+            Covoit<span class="text-brand">Go.</span>
+        </a>
 
+        <h1 class="text-2xl font-bold mt-8">
+            Créer un compte
+        </h1>
 
-        <a href="config.php" class="text-sm font-semibold text-gray-600 hover:text-green-700">
+        <p class="text-gray-500 mt-2">
+            Rejoignez CovoitGo et partagez vos trajets.
+        </p>
+
+        <?php if ($message != "") : ?>
+
+            <p class="mt-5 p-3 rounded-lg bg-orange-50 text-brand-dark">
+                <?= htmlspecialchars($message) ?>
+            </p>
+
+        <?php endif; ?>
+
+        <form method="POST" action="register.php" class="mt-6 space-y-4">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Nom complet
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    required
+                    class="w-full p-3 border border-gray-200 rounded-lg outline-none focus:border-brand"
+                    placeholder="Votre nom complet"
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full p-3 border border-gray-200 rounded-lg outline-none focus:border-brand"
+                    placeholder="exemple@email.com"
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Téléphone
+                </label>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    required
+                    class="w-full p-3 border border-gray-200 rounded-lg outline-none focus:border-brand"
+                    placeholder="Votre numéro de téléphone"
+                >
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">
+                    Mot de passe
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    minlength="8"
+                    class="w-full p-3 border border-gray-200 rounded-lg outline-none focus:border-brand"
+                    placeholder="Minimum 8 caractères"
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-lg transition"
+            >
+                Créer mon compte
+            </button>
+
+        </form>
+
+        <p class="text-center text-sm text-gray-500 mt-6">
+            Déjà inscrit ?
+            <a href="login.php" class="text-brand font-bold">
+                Connexion
+            </a>
+        </p>
+
+        <a href="index.php" class="block text-center text-sm text-gray-500 mt-5 hover:text-brand">
             Retour à l'accueil
         </a>
 
-    </nav>
-
-    <main class="min-h-[85vh] flex items-center justify-center px-4 py-12">
-
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-gray-200/60 p-8 md:p-10">
-
-            <div class="text-center mb-8">
-
-                <div class="w-14 h-14 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl">
-                    🚗
-                </div>
-
-                <h1 class="text-3xl font-extrabold text-gray-900">
-                    Créer un compte
-                </h1>
-
-                <p class="text-gray-500 mt-2 text-sm">
-                    Rejoignez la communauté CovoitGo.
-                </p>
-
-            </div>
-
-            <?php if (!empty($message)) { ?>
-
-                <div class="mb-5 p-3 rounded-lg bg-green-50 text-green-700 text-sm text-center">
-                    <?= htmlspecialchars($message) ?>
-                </div>
-
-            <?php } ?>
-
-            <form action="register.php" method="POST" class="space-y-5">
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Nom complet
-                    </label>
-
-                    <input
-                        type="text"
-                        name="name"
-                        placeholder="Votre nom complet"
-                        required
-                        class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Adresse email
-                    </label>
-
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="exemple@email.com"
-                        required
-                        class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Téléphone
-                    </label>
-
-                    <input
-                        type="tel"
-                        name="phone"
-                        placeholder="06XXXXXXXX"
-                        required
-                        class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-gray-700 mb-2">
-                        Mot de passe
-                    </label>
-
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Créer un mot de passe"
-                        required
-                        class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition">
-                </div>
-
-                <button
-                    type="submit"
-                    name="submit"
-                    class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3.5 rounded-xl transition duration-200 shadow-lg shadow-green-700/20">
-
-                    Créer mon compte
-
-                </button>
-
-            </form>
-
-            <p class="text-center text-sm text-gray-500 mt-7">
-                Vous avez déjà un compte ?
-
-                <a href="login.php" class="text-green-700 font-bold hover:underline">
-                    Se connecter
-                </a>
-            </p>
-
-        </div>
-
-    </main>
-
-    <footer class="text-center py-5 text-gray-400 text-xs">
-        © 2026 CovoitGo. Tous droits réservés.
-    </footer>
+    </div>
 
 </body>
 </html>
