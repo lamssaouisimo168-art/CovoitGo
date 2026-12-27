@@ -1,7 +1,6 @@
-
 <?php
 
-require_once "config.php";
+require_once __DIR__ . "/../config.php";
 
 $message = "";
 
@@ -104,7 +103,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <div class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
 
-        <a href="index.php" class="text-2xl font-extrabold">
+        <a href="../index.php" class="text-2xl font-extrabold">
             Covoit<span class="text-brand">Go.</span>
         </a>
 
@@ -199,7 +198,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </a>
         </p>
 
-        <a href="index.php" class="block text-center text-sm text-gray-500 mt-5 hover:text-brand">
+        <a href="../index.php" class="block text-center text-sm text-gray-500 mt-5 hover:text-brand">
             Retour à l'accueil
         </a>
 

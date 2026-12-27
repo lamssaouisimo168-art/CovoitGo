@@ -1,9 +1,8 @@
-
 <?php
 
 session_start();
 
-require_once "config.php";
+require_once __DIR__ . "/../config.php";
 
 $message = "";
 
@@ -37,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION["user_id"] = $user["id"];
                 $_SESSION["user_name"] = $user["full_name"];
 
-                header("Location: index.php");
+                header("Location: ../index.php");
                 exit;
 
             } else {
@@ -92,7 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <div class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
 
-        <a href="index.php" class="text-2xl font-extrabold">
+        <a href="../index.php" class="text-2xl font-extrabold">
             Covoit<span class="text-brand">Go.</span>
         </a>
 
@@ -158,7 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </a>
         </p>
 
-        <a href="index.php" class="block text-center text-sm text-gray-500 mt-5">
+        <a href="../index.php" class="block text-center text-sm text-gray-500 mt-5">
             Retour à l'accueil
         </a>
 

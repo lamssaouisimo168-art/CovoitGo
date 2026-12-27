@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T23:30:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="covoitgo-erd" name="Page-1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="CovoitGo — Modèle Entité-Association (ERD)" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="420" y="25" width="760" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="users" value="&lt;div style=&quot;background:#0B3B70;color:white;padding:10px;font-size:18px;font-weight:bold;text-align:center&quot;&gt;users&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.7&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; email : VARCHAR(150)&lt;br/&gt;full_name : VARCHAR(100)&lt;br/&gt;phone : VARCHAR(20)&lt;br/&gt;password : VARCHAR(255) &lt;i&gt;(hash)&lt;/i&gt;&lt;br/&gt;created_at : DATETIME&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#EAF3FF;strokeColor=#2364AA;strokeWidth=2;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="330" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="trips" value="&lt;div style=&quot;background:#0B3B70;color:white;padding:10px;font-size:18px;font-weight:bold;text-align:center&quot;&gt;trips&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.7&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; driver_id : INT → users.id&lt;br/&gt;departure_city : VARCHAR(100)&lt;br/&gt;arrival_city : VARCHAR(100)&lt;br/&gt;trip_date : DATE&lt;br/&gt;departure_time : TIME&lt;br/&gt;price : DECIMAL(10,2)&lt;br/&gt;available_seats : INT&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#EAF3FF;strokeColor=#2364AA;strokeWidth=2;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="130" width="360" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="reservations" value="&lt;div style=&quot;background:#0B3B70;color:white;padding:10px;font-size:18px;font-weight:bold;text-align:center&quot;&gt;reservations&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.7&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; trip_id : INT → trips.id&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; passenger_id : INT → users.id&lt;br/&gt;seats_reserved : INT&lt;br/&gt;status : ENUM('pending','confirmed','cancelled')&lt;br/&gt;created_at : DATETIME&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#EAF3FF;strokeColor=#2364AA;strokeWidth=2;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="570" width="390" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="reviews" value="&lt;div style=&quot;background:#0B3B70;color:white;padding:10px;font-size:18px;font-weight:bold;text-align:center&quot;&gt;reviews&lt;/div&gt;&lt;div style=&quot;padding:10px;line-height:1.7&quot;&gt;&lt;b&gt;PK&lt;/b&gt; id : INT AUTO_INCREMENT&lt;br/&gt;&lt;b&gt;FK, UQ&lt;/b&gt; reservation_id : INT → reservations.id&lt;br/&gt;rating : TINYINT (1–5)&lt;br/&gt;comment : TEXT&lt;br/&gt;created_at : DATETIME&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#EAF3FF;strokeColor=#2364AA;strokeWidth=2;fontColor=#172B4D;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="590" width="330" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="1  ─────  0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=2;endArrow=ERone;startArrow=ERmany;exitX=1;exitY=0.35;entryX=0;entryY=0.35;" edge="1" parent="1" source="users" target="trips">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="1  ─────  0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=2;endArrow=ERone;startArrow=ERmany;exitX=1;exitY=0.8;entryX=0;entryY=0.25;" edge="1" parent="1" source="users" target="reservations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="1  ─────  0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=2;endArrow=ERone;startArrow=ERmany;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="trips" target="reservations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="1  ─────  0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334E68;strokeWidth=2;endArrow=ERone;startArrow=ERmany;exitX=1;exitY=0.6;entryX=0;entryY=0.5;" edge="1" parent="1" source="reservations" target="reviews">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="&lt;div style=&quot;font-size:14px;line-height:1.5&quot;&gt;&lt;b&gt;Règles métier à appliquer&lt;/b&gt;&lt;br/&gt;• Un utilisateur peut publier plusieurs trajets et réserver plusieurs trajets.&lt;br/&gt;• Le conducteur d'un trajet ne peut pas réserver son propre trajet.&lt;br/&gt;• Les places réservées ne doivent jamais dépasser la capacité disponible.&lt;br/&gt;• Un avis est lié à une réservation : seul un passager ayant participé à un trajet peut publier un avis.&lt;br/&gt;• Une réservation peut avoir au maximum un avis.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;size=18;fillColor=#FFF7D6;strokeColor=#D6B656;fontColor=#5C4B19;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="570" width="440" height="250" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
